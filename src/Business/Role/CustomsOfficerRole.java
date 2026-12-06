@@ -16,6 +16,6 @@ public class CustomsOfficerRole extends Role {
     public JPanel createWorkArea(JPanel container, UserAccount account,
             Organization organization, Enterprise enterprise, EcoSystem system) {
         // TODO (Member 3): replace with this role's real work area panel.
-        return new PlaceholderWorkAreaJPanel(container, account);
+       return new UserInterface.Logistics.CustomsOfficerWorkAreaJPanel(container, account, organization, enterprise, system);
     }
 }
