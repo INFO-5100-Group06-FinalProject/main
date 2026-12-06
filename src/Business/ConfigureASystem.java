@@ -7,24 +7,36 @@ import Business.Enterprise.EnterpriseType;
 import Business.Enterprise.LogisticsEnterprise;
 import Business.Enterprise.RecipientHospitalEnterprise;
 import Business.Medical.BloodType;
+import Business.Medical.Donor;
+import Business.Medical.Organ;
 import Business.Medical.OrganType;
 import Business.Network.Network;
 import Business.Organization.Organization;
 import Business.Organization.OrganizationType;
 import Business.Role.*;
+import Business.UserAccount.UserAccount;
+import Business.WorkQueue.CustomsClearanceRequest;
+import Business.WorkQueue.DeliveryConfirmationRequest;
+import Business.WorkQueue.TransportRequest;
+import com.github.javafaker.Faker;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Locale;
+import java.util.Random;
 
 /**
- * Builds the skeleton ecosystem: 1 network, 3 enterprises, 6 organizations
- * and one login per role. Member 3 extends this with Faker data later.
- *
- * Every demo password is "Organ#2026" (meets the strong-password rule).
+ * Builds the ecosystem with 1 network, 3 enterprises, 6 organizations,
+ * fixed demo accounts (password: "Organ#2026"), Faker-generated staff,
+ * and pre-populated logistics/customs/delivery requests.
  */
 public class ConfigureASystem {
 
     public static final String DEMO_PASSWORD = "Organ#2026";
+    private static final long FAKER_SEED = 5100L;
 
     public static EcoSystem configure() {
         EcoSystem system = EcoSystem.getInstance();
+        Faker faker = new Faker(new Random(FAKER_SEED));
 
         // System admin lives at the top level
         Employee sysEmp = system.getEmployeeDirectory().createEmployee("System Admin", "sysadmin@organnet.org");
@@ -38,7 +50,7 @@ public class ConfigureASystem {
         addAdmin(donor, "donoradmin", "Dana Admin", "donoradmin@donorhospital.ca");
         Organization donorMgmt = donor.getOrganizationDirectory().createOrganization(OrganizationType.DONOR_MANAGEMENT);
         Organization donorLab = donor.getOrganizationDirectory().createOrganization(OrganizationType.DONOR_LAB);
-        addUser(donorMgmt, "dcoord", "Dina Coordinator", "dcoord@donorhospital.ca", new DonorCoordinatorRole());
+        UserAccount dcoordAcct = addUser(donorMgmt, "dcoord", "Dina Coordinator", "dcoord@donorhospital.ca", new DonorCoordinatorRole());
         addUser(donorMgmt, "psurgeon", "Paul Surgeon", "psurgeon@donorhospital.ca", new ProcurementSurgeonRole());
         addUser(donorLab, "labtech", "Lena Tech", "labtech@donorhospital.ca", new LabTechnicianRole());
         donor.registerDonor("Alex Martin", 34, BloodType.O_NEG);
@@ -50,7 +62,7 @@ public class ConfigureASystem {
         Organization transplant = recipient.getOrganizationDirectory().createOrganization(OrganizationType.TRANSPLANT_UNIT);
         Organization patientCare = recipient.getOrganizationDirectory().createOrganization(OrganizationType.PATIENT_CARE);
         addUser(transplant, "tsurgeon", "Tom Surgeon", "tsurgeon@transplanthospital.org", new TransplantSurgeonRole());
-        addUser(transplant, "rcoord", "Rosa Coordinator", "rcoord@transplanthospital.org", new RecipientCoordinatorRole());
+        UserAccount rcoordAcct = addUser(transplant, "rcoord", "Rosa Coordinator", "rcoord@transplanthospital.org", new RecipientCoordinatorRole());
         addUser(patientCare, "tnurse", "Nina Nurse", "tnurse@transplanthospital.org", new TransplantNurseRole());
         recipient.addToWaitlist("Jordan Lee", 52, BloodType.A_POS, OrganType.KIDNEY, 4);
         recipient.addToWaitlist("Sam Patel", 41, BloodType.B_NEG, OrganType.KIDNEY, 2);
@@ -60,23 +72,159 @@ public class ConfigureASystem {
         LogisticsEnterprise logistics = (LogisticsEnterprise) network.getEnterpriseDirectory()
                 .createAndAddEnterprise("BorderLink Medical Courier", EnterpriseType.LOGISTICS, "Canada / United States");
         addAdmin(logistics, "logadmin", "Leo Admin", "logadmin@borderlink.com");
-        Organization transport = logistics.getOrganizationDirectory().createOrganization(OrganizationType.TRANSPORT);
-        Organization customs = logistics.getOrganizationDirectory().createOrganization(OrganizationType.CUSTOMS_CLEARANCE);
-        addUser(transport, "courier", "Cody Courier", "courier@borderlink.com", new CourierRole());
-        addUser(customs, "customs", "Cara Customs", "customs@borderlink.com", new CustomsOfficerRole());
+        Organization transportOrg = logistics.getOrganizationDirectory().createOrganization(OrganizationType.TRANSPORT);
+        Organization customsOrg = logistics.getOrganizationDirectory().createOrganization(OrganizationType.CUSTOMS_CLEARANCE);
+        UserAccount courierAcct = addUser(transportOrg, "courier", "Cody Courier", "courier@borderlink.com", new CourierRole());
+        UserAccount customsAcct = addUser(customsOrg, "customs", "Cara Customs", "customs@borderlink.com", new CustomsOfficerRole());
+
+        // Seed additional Faker employees/accounts & donors/waitlist entries
+        seedFakerData(system, faker, donor, recipient, transportOrg, customsOrg,
+                dcoordAcct, rcoordAcct, courierAcct, customsAcct);
 
         return system;
+    }
+
+    private static void seedFakerData(
+            EcoSystem system,
+            Faker faker,
+            DonorHospitalEnterprise donorEnt,
+            RecipientHospitalEnterprise recipientEnt,
+            Organization transportOrg,
+            Organization customsOrg,
+            UserAccount fallbackSender,
+            UserAccount recipientSender,
+            UserAccount courierAcct,
+            UserAccount customsAcct) {
+
+        BloodType[] bloodTypes = BloodType.values();
+        OrganType[] organTypes = OrganType.values();
+
+        // Add 2 extra couriers and 2 extra customs officers using Faker
+        for (int i = 0; i < 2; i++) {
+            String cName = faker.name().fullName();
+            String cUser = uniqueUsername(system, "courier" + (i + 2));
+            addUser(transportOrg, cUser, cName, faker.internet().emailAddress(), new CourierRole());
+
+            String oName = faker.name().fullName();
+            String oUser = uniqueUsername(system, "customs" + (i + 2));
+            addUser(customsOrg, oUser, oName, faker.internet().emailAddress(), new CustomsOfficerRole());
+        }
+
+        // Add Faker donors and waitlist patients
+        for (int i = 0; i < 3; i++) {
+            BloodType bt = bloodTypes[i % bloodTypes.length];
+            OrganType ot = organTypes[i % organTypes.length];
+            donorEnt.registerDonor(faker.name().fullName(), faker.number().numberBetween(22, 62), bt);
+            recipientEnt.addToWaitlist(
+                    faker.name().fullName(),
+                    faker.number().numberBetween(25, 65),
+                    bt,
+                    ot,
+                    faker.number().numberBetween(1, 5)
+            );
+        }
+
+        List<Donor> donors = donorEnt.getDonors();
+        Donor sampleDonor = (donors != null && !donors.isEmpty())
+                ? donors.get(0)
+                : new Donor(faker.name().fullName(), 38, BloodType.O_NEG);
+
+        // 1. SENT TransportRequest (ready for courier assignment)
+        Organ organ1 = new Organ(OrganType.KIDNEY, sampleDonor, LocalDateTime.now().minusHours(1));
+        TransportRequest trSent = new TransportRequest(
+                recipientSender, organ1,
+                "Toronto General Hospital, ON",
+                "Boston Transplant Hospital, MA",
+                "Priority cold-chain transfer via Peace Bridge"
+        );
+        trSent.submitTo(transportOrg);
+
+        // 2. ASSIGNED + Picked Up TransportRequest with a SENT CustomsClearanceRequest
+        Organ organ2 = new Organ(OrganType.LIVER, sampleDonor, LocalDateTime.now().minusHours(2));
+        TransportRequest trCustomsPending = new TransportRequest(
+                recipientSender, organ2,
+                "Sunnybrook Health Sciences, ON",
+                "Boston Transplant Hospital, MA",
+                "Awaiting customs clearance at border"
+        );
+        trCustomsPending.submitTo(transportOrg);
+        trCustomsPending.assignTo(courierAcct);
+        trCustomsPending.startProcessing();
+        trCustomsPending.markPickedUp();
+
+        CustomsClearanceRequest ccrSent = new CustomsClearanceRequest(
+                courierAcct, trCustomsPending, "Human organ shipment manifest #BL-" + faker.number().digits(5)
+        );
+        ccrSent.submitTo(customsOrg);
+
+        // 3. COMPLETED end-to-end shipment (Customs Cleared + Delivery Confirmed)
+        Organ organ3 = new Organ(OrganType.HEART, sampleDonor, LocalDateTime.now().minusHours(1));
+        TransportRequest trDone = new TransportRequest(
+                fallbackSender, organ3,
+                "Toronto Donor Hub, ON",
+                "Boston Transplant Hospital, MA",
+                "Expedited cross-border air/ground courier"
+        );
+        trDone.submitTo(transportOrg);
+        trDone.assignTo(courierAcct);
+        trDone.startProcessing();
+        trDone.markPickedUp();
+
+        CustomsClearanceRequest ccrDone = new CustomsClearanceRequest(
+                courierAcct, trDone, "Cleared medical transport"
+        );
+        ccrDone.submitTo(customsOrg);
+        ccrDone.assignTo(customsAcct);
+        ccrDone.startProcessing();
+        ccrDone.setPermitNumber("CBSA-US-2026-" + faker.number().digits(4));
+        ccrDone.complete("Permit verified at border checkpoint");
+
+        DeliveryConfirmationRequest dcrDone = new DeliveryConfirmationRequest(
+                courierAcct, trDone, "Optimal - Cold Chain Intact"
+        );
+        dcrDone.submitTo(recipientSender.getOrganization());
+        trDone.complete("Delivered to Boston Transplant Hospital");
+
+        // 4. REJECTED CustomsClearanceRequest example
+        Organ organ4 = new Organ(OrganType.LUNG, sampleDonor, LocalDateTime.now().minusHours(2));
+        TransportRequest trRejected = new TransportRequest(
+                recipientSender, organ4,
+                "Hamilton Medical Center, ON",
+                "Boston Transplant Hospital, MA",
+                "Test shipment for missing documentation check"
+        );
+        trRejected.submitTo(transportOrg);
+        trRejected.assignTo(courierAcct);
+        trRejected.startProcessing();
+        trRejected.markPickedUp();
+
+        CustomsClearanceRequest ccrRejected = new CustomsClearanceRequest(
+                courierAcct, trRejected, "Missing phytosanitary/medical transit declaration"
+        );
+        ccrRejected.submitTo(customsOrg);
+        ccrRejected.assignTo(customsAcct);
+        ccrRejected.startProcessing();
+        ccrRejected.reject("Incomplete cross-border medical manifest");
+    }
+
+    private static String uniqueUsername(EcoSystem system, String base) {
+        String candidate = base.toLowerCase(Locale.ROOT);
+        int suffix = 1;
+        while (!system.isUsernameAvailable(candidate)) {
+            candidate = base.toLowerCase(Locale.ROOT) + "_" + suffix++;
+        }
+        return candidate;
     }
 
     private static void addAdmin(Enterprise e, String username, String name, String email) {
         addUser(e, username, name, email, new EnterpriseAdminRole());
     }
 
-    private static void addUser(Organization org, String username, String name, String email, Role role) {
+    private static UserAccount addUser(Organization org, String username, String name, String email, Role role) {
         if (!org.getSupportedRoles().contains(role)) {
             throw new IllegalArgumentException(role + " is not allowed in " + org);
         }
         Employee emp = org.getEmployeeDirectory().createEmployee(name, email);
-        org.getUserAccountDirectory().createUserAccount(username, DEMO_PASSWORD, emp, role);
+        return org.getUserAccountDirectory().createUserAccount(username, DEMO_PASSWORD, emp, role);
     }
 }
