@@ -22,6 +22,9 @@ import Business.Organization.OrganizationType;
 import Business.WorkQueue.OrganOfferRequest;
 import Business.WorkQueue.RequestRouter;
 import java.time.LocalDateTime;
+import Business.Enterprise.RecipientHospitalEnterprise;
+import Business.Medical.Recipient;
+import Business.WorkQueue.TransportRequest;
 
 /** Developer shortcut: open any demo user's work area without the login screen. */
 public class DevLauncher {
@@ -33,6 +36,7 @@ public class DevLauncher {
     private static void start() {
         EcoSystem system = ConfigureASystem.configure();
                 seedDemoOffers(system);
+                        seedDemoTransport(system);
 
         List<String> users = List.of(
                 "rcoord", "tsurgeon", "tnurse",      // Recipient Hospital (Member 2)
@@ -82,5 +86,41 @@ public class DevLauncher {
         new OrganOfferRequest(dcoord, liver,  "Liver available").submitTo(transplantUnit);
         new OrganOfferRequest(dcoord, heart,  "Heart, urgent").submitTo(transplantUnit);
     }    
+
+    private static void seedDemoTransport(EcoSystem system) {
+       /** A liver already accepted and picked up by the courier, so the Transports page has a live one. */
+        String pw = ConfigureASystem.DEMO_PASSWORD;
+        UserAccount dcoord = system.authenticate("dcoord", pw);
+        UserAccount rcoord = system.authenticate("rcoord", pw);
+        UserAccount courier = system.authenticate("courier", pw);
+
+        DonorHospitalEnterprise donorHospital = (DonorHospitalEnterprise)
+                RequestRouter.findEnterprise(system, EnterpriseType.DONOR_HOSPITAL);
+        RecipientHospitalEnterprise recipientHospital = (RecipientHospitalEnterprise)
+                RequestRouter.findEnterprise(system, EnterpriseType.RECIPIENT_HOSPITAL);
+        Organization transplantUnit = recipientHospital.findOrganization(OrganizationType.TRANSPLANT_UNIT);
+        Organization transportDesk = RequestRouter.findOrganization(system,
+                EnterpriseType.LOGISTICS, OrganizationType.TRANSPORT);
+
+        // Offer -> accepted for the matching liver patient (Chris Wong)
+        Organ liver = new Organ(OrganType.LIVER, donorHospital.getDonors().get(0),
+                LocalDateTime.now().minusHours(5));                       // ~7 h left
+        OrganOfferRequest offer = new OrganOfferRequest(dcoord, liver, "Liver available");
+        offer.submitTo(transplantUnit);
+        offer.assignTo(rcoord);
+        offer.startProcessing();
+        Recipient patient = recipientHospital.findCompatibleRecipients(liver).get(0);
+        offer.acceptFor(patient);
+
+        // Transport -> courier has picked it up
+        TransportRequest transport = new TransportRequest(rcoord, liver,
+                donorHospital.getName(), recipientHospital.getName(),
+                "Liver for " + patient.getName());
+        transport.submitTo(transportDesk);
+        transport.assignTo(courier);
+        transport.startProcessing();
+        transport.markPickedUp();
+    }
+    
     
 }

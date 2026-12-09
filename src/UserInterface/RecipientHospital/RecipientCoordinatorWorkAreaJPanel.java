@@ -148,10 +148,15 @@ public class RecipientCoordinatorWorkAreaJPanel extends javax.swing.JPanel {
 
     private void btnWaitlistActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnWaitlistActionPerformed
         // TODO add your handling code here:
+        
     }//GEN-LAST:event_btnWaitlistActionPerformed
 
     private void btnTransportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransportsActionPerformed
         // TODO add your handling code here:
+                TransportsJPanel page = new TransportsJPanel(CardSequencePanel, account,
+                organization, enterprise, system);
+        CardSequencePanel.add("Transports", page);
+        ((CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
     }//GEN-LAST:event_btnTransportsActionPerformed
 
     private void btnManageProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageProfileActionPerformed
