@@ -148,7 +148,10 @@ public class RecipientCoordinatorWorkAreaJPanel extends javax.swing.JPanel {
 
     private void btnWaitlistActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnWaitlistActionPerformed
         // TODO add your handling code here:
-        
+                WaitlistJPanel page = new WaitlistJPanel(CardSequencePanel, account,
+                organization, enterprise, system);
+        CardSequencePanel.add("Waitlist", page);
+        ((CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
     }//GEN-LAST:event_btnWaitlistActionPerformed
 
     private void btnTransportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTransportsActionPerformed

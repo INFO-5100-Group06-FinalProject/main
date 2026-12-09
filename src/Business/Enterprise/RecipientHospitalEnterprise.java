@@ -29,7 +29,10 @@ public class RecipientHospitalEnterprise extends Enterprise {
         waitlist.add(r);
         return r;
     }
-
+    /** Removes a patient from the waitlist. Returns false if they were not on it. */
+    public boolean removeFromWaitlist(Recipient r) {
+        return waitlist.remove(r);
+    }
     /** Compatible patients for an offered organ, most urgent first. */
     public ArrayList<Recipient> findCompatibleRecipients(Organ organ) {
         ArrayList<Recipient> matches = new ArrayList<>();
