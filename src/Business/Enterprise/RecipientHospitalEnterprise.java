@@ -9,6 +9,10 @@ import Business.Organization.OrganizationType;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import Business.WorkQueue.OrganOfferRequest;
+import Business.WorkQueue.PatientPrepRequest;
+import Business.WorkQueue.RequestStatus;
+import Business.WorkQueue.WorkRequest;
 
 /** Enterprise 2 (Member 2): keeps the waitlist and decides on organ offers. */
 public class RecipientHospitalEnterprise extends Enterprise {
@@ -29,7 +33,10 @@ public class RecipientHospitalEnterprise extends Enterprise {
         waitlist.add(r);
         return r;
     }
-
+    /** Removes a patient from the waitlist. Returns false if they were not on it. */
+    public boolean removeFromWaitlist(Recipient r) {
+        return waitlist.remove(r);
+    }
     /** Compatible patients for an offered organ, most urgent first. */
     public ArrayList<Recipient> findCompatibleRecipients(Organ organ) {
         ArrayList<Recipient> matches = new ArrayList<>();
@@ -41,4 +48,41 @@ public class RecipientHospitalEnterprise extends Enterprise {
     }
 
     public ArrayList<Recipient> getWaitlist() { return waitlist; }
+        /** Offers this hospital accepted: the organ is matched to a patient and on its way. */
+    public ArrayList<OrganOfferRequest> getAcceptedOffers() {
+        ArrayList<OrganOfferRequest> accepted = new ArrayList<>();
+        Organization unit = findOrganization(OrganizationType.TRANSPLANT_UNIT);
+        if (unit == null) return accepted;
+        for (WorkRequest r : unit.getWorkQueue().getWorkRequests()) {
+            if (r instanceof OrganOfferRequest offer
+                    && offer.getStatus() == RequestStatus.COMPLETED
+                    && offer.getMatchedRecipient() != null) {
+                accepted.add(offer);
+            }
+        }
+        return accepted;
+    }
+
+    /** The latest Patient Prep request for this patient that was not rejected or cancelled, or null. */
+    public PatientPrepRequest findPrepFor(Recipient patient) {
+        Organization care = findOrganization(OrganizationType.PATIENT_CARE);
+        if (care == null) return null;
+        PatientPrepRequest latest = null;
+        for (WorkRequest r : care.getWorkQueue().getWorkRequests()) {
+            if (r instanceof PatientPrepRequest prep
+                    && prep.getRecipient() == patient
+                    && prep.getStatus() != RequestStatus.REJECTED
+                    && prep.getStatus() != RequestStatus.CANCELLED) {
+                latest = prep;
+            }
+        }
+        return latest;
+    }
+        /** The accepted offer for this organ (which tells us the patient), or null. */
+    public OrganOfferRequest findAcceptedOfferFor(Organ organ) {
+        for (OrganOfferRequest offer : getAcceptedOffers()) {
+            if (offer.getOrgan() == organ) return offer;
+        }
+        return null;
+    }
 }
