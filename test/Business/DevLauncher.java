@@ -25,6 +25,8 @@ import java.time.LocalDateTime;
 import Business.Enterprise.RecipientHospitalEnterprise;
 import Business.Medical.Recipient;
 import Business.WorkQueue.TransportRequest;
+import Business.WorkQueue.PatientPrepRequest;
+import Business.WorkQueue.PatientPrepRequest;
 
 /** Developer shortcut: open any demo user's work area without the login screen. */
 public class DevLauncher {
@@ -37,6 +39,7 @@ public class DevLauncher {
         EcoSystem system = ConfigureASystem.configure();
                 seedDemoOffers(system);
                         seedDemoTransport(system);
+                                seedDemoPrep(system);
 
         List<String> users = List.of(
                 "rcoord", "tsurgeon", "tnurse",      // Recipient Hospital (Member 2)
@@ -121,6 +124,22 @@ public class DevLauncher {
         transport.startProcessing();
         transport.markPickedUp();
     }
+
+    private static void seedDemoPrep(EcoSystem system) {
+    /** A prep request from the surgeon for Jordan Lee, surgery tomorrow, waiting in Patient Care. */
+        UserAccount surgeon = system.authenticate("tsurgeon", ConfigureASystem.DEMO_PASSWORD);
+        RecipientHospitalEnterprise hospital = (RecipientHospitalEnterprise) surgeon.getEnterprise();
+
+        Recipient jordan = null;
+        for (Recipient r : hospital.getWaitlist()) {
+            if (r.getName().equals("Jordan Lee")) jordan = r;
+        }
+        if (jordan == null) return;
+
+        PatientPrepRequest prep = new PatientPrepRequest(surgeon, jordan,
+                LocalDateTime.now().plusHours(26), "Prepare Jordan Lee for Kidney transplant");
+        prep.submitTo(hospital.findOrganization(OrganizationType.PATIENT_CARE));
+     }
     
     
 }
