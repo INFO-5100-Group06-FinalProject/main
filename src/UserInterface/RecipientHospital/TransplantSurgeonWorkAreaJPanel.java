@@ -132,12 +132,18 @@ public class TransplantSurgeonWorkAreaJPanel extends javax.swing.JPanel {
 
     private void btnSurgeriesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSurgeriesActionPerformed
         // TODO add your handling code here:
-
+        SurgeriesJPanel page = new SurgeriesJPanel(CardSequencePanel, account,
+                organization, enterprise, system);
+        CardSequencePanel.add("Surgeries", page);
+        ((CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
     }//GEN-LAST:event_btnSurgeriesActionPerformed
 
     private void btnDeliveriesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeliveriesActionPerformed
         // TODO add your handling code here:
-
+        DeliveriesJPanel page = new DeliveriesJPanel(CardSequencePanel, account,
+                organization, enterprise, system);
+        CardSequencePanel.add("Deliveries", page);
+        ((CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
     }//GEN-LAST:event_btnDeliveriesActionPerformed
 
     private void btnManageProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageProfileActionPerformed
