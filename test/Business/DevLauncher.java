@@ -12,6 +12,16 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import Business.Enterprise.DonorHospitalEnterprise;
+import Business.Enterprise.EnterpriseType;
+import Business.Medical.Donor;
+import Business.Medical.Organ;
+import Business.Medical.OrganType;
+import Business.Organization.Organization;
+import Business.Organization.OrganizationType;
+import Business.WorkQueue.OrganOfferRequest;
+import Business.WorkQueue.RequestRouter;
+import java.time.LocalDateTime;
 
 /** Developer shortcut: open any demo user's work area without the login screen. */
 public class DevLauncher {
@@ -22,6 +32,7 @@ public class DevLauncher {
 
     private static void start() {
         EcoSystem system = ConfigureASystem.configure();
+                seedDemoOffers(system);
 
         List<String> users = List.of(
                 "rcoord", "tsurgeon", "tnurse",      // Recipient Hospital (Member 2)
@@ -52,5 +63,24 @@ public class DevLauncher {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
     }
+
+    private static void seedDemoOffers(EcoSystem system) {
+    /** Three offers from the Donor Hospital so the Recipient screens have something to show. */
+        UserAccount dcoord = system.authenticate("dcoord", ConfigureASystem.DEMO_PASSWORD);
+        DonorHospitalEnterprise donorHospital = (DonorHospitalEnterprise)
+                RequestRouter.findEnterprise(system, EnterpriseType.DONOR_HOSPITAL);
+        Organization transplantUnit = RequestRouter.findOrganization(system,
+                EnterpriseType.RECIPIENT_HOSPITAL, OrganizationType.TRANSPLANT_UNIT);
+
+        Donor donor = donorHospital.getDonors().get(0);
+        LocalDateTime now = LocalDateTime.now();
+        Organ kidney = new Organ(OrganType.KIDNEY, donor, now.minusHours(3));    // ~33 h left
+        Organ liver  = new Organ(OrganType.LIVER,  donor, now.minusHours(9));    // ~3 h left (amber)
+        Organ heart  = new Organ(OrganType.HEART,  donor, now.minusMinutes(320)); // ~40 min left (red)
+
+        new OrganOfferRequest(dcoord, kidney, "Kidney available").submitTo(transplantUnit);
+        new OrganOfferRequest(dcoord, liver,  "Liver available").submitTo(transplantUnit);
+        new OrganOfferRequest(dcoord, heart,  "Heart, urgent").submitTo(transplantUnit);
+    }    
     
 }
