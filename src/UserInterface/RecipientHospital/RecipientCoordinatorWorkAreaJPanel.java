@@ -8,6 +8,7 @@ import Business.EcoSystem;
 import Business.Enterprise.Enterprise;
 import Business.Organization.Organization;
 import Business.UserAccount.UserAccount;
+import UserInterface.Common.ManageProfileJPanel;
 import UserInterface.Common.OrganOffersJPanel;
 import java.awt.CardLayout;
 import javax.swing.JPanel;
@@ -164,6 +165,9 @@ public class RecipientCoordinatorWorkAreaJPanel extends javax.swing.JPanel {
 
     private void btnManageProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageProfileActionPerformed
         // TODO add your handling code here:
+                ManageProfileJPanel page = new ManageProfileJPanel(CardSequencePanel, account);
+        CardSequencePanel.add("ManageProfile", page);
+        ((CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
     }//GEN-LAST:event_btnManageProfileActionPerformed
 
 
