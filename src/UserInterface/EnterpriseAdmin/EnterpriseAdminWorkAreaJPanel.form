@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
   <AuxValues>
     <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
     <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
@@ -14,83 +14,105 @@
   </AuxValues>
 
   <Layout>
-    <DimensionLayout dim="0">
-      <Group type="103" groupAlignment="0" attributes="0">
-          <Group type="102" attributes="0">
-              <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="143" max="-2" attributes="0"/>
-                      <Component id="lblTitle" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="lblHeading" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="btnManageOrganizations" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="btnManageEmployees" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="btnManageUserAccounts" min="-2" max="-2" attributes="0"/>
-                  </Group>
-              </Group>
-              <EmptySpace max="32767" attributes="0"/>
-          </Group>
-      </Group>
-    </DimensionLayout>
-    <DimensionLayout dim="1">
-      <Group type="103" groupAlignment="0" attributes="0">
-          <Group type="102" alignment="0" attributes="0">
-              <EmptySpace max="-2" attributes="0"/>
-              <Component id="lblTitle" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-              <Component id="lblHeading" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="209" max="32767" attributes="0"/>
-              <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="btnManageOrganizations" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="btnManageEmployees" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="btnManageUserAccounts" alignment="3" min="-2" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace min="-2" pref="15" max="-2" attributes="0"/>
-          </Group>
-      </Group>
-    </DimensionLayout>
+<DimensionLayout dim="0">
+<Group type="103" groupAlignment="0" attributes="0">
+<Group type="102" alignment="0" attributes="0">
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Group type="102" alignment="0" attributes="0">
+<Component id="lblHeading" min="-2" max="-2" attributes="0"/>
+</Group>
+<Group type="102" alignment="0" attributes="0">
+<Component id="lblTitle" min="-2" pref="420" max="-2" attributes="0"/>
+</Group>
+<Group type="102" alignment="0" attributes="0">
+<Component id="btnManageOrganizations" min="-2" pref="220" max="-2" attributes="0"/>
+</Group>
+<Group type="102" alignment="0" attributes="0">
+<Component id="btnManageEmployees" min="-2" pref="220" max="-2" attributes="0"/>
+</Group>
+<Group type="102" alignment="0" attributes="0">
+<Component id="btnManageUserAccounts" min="-2" pref="220" max="-2" attributes="0"/>
+</Group>
+<Group type="102" alignment="0" attributes="0">
+<Component id="btnEnterpriseReport" min="-2" pref="220" max="-2" attributes="0"/>
+</Group>
+</Group>
+<EmptySpace max="32767" attributes="0"/>
+</Group>
+</Group>
+</DimensionLayout>
+<DimensionLayout dim="1">
+<Group type="103" groupAlignment="0" attributes="0">
+<Group type="102" alignment="0" attributes="0">
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Component id="lblHeading" alignment="0" min="-2" max="-2" attributes="0"/>
+</Group>
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Component id="lblTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+</Group>
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Component id="btnManageOrganizations" alignment="0" min="-2" max="-2" attributes="0"/>
+</Group>
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Component id="btnManageEmployees" alignment="0" min="-2" max="-2" attributes="0"/>
+</Group>
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Component id="btnManageUserAccounts" alignment="0" min="-2" max="-2" attributes="0"/>
+</Group>
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Component id="btnEnterpriseReport" alignment="0" min="-2" max="-2" attributes="0"/>
+</Group>
+<EmptySpace max="32767" attributes="0"/>
+</Group>
+</Group>
+</DimensionLayout>
   </Layout>
   <SubComponents>
-    <Component class="javax.swing.JLabel" name="lblHeading">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Enterprise Admin"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JLabel" name="lblTitle">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="jLabel1"/>
-      </Properties>
-    </Component>
-    <Component class="javax.swing.JButton" name="btnManageOrganizations">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Manage Organizations"/>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnManageOrganizationsActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JButton" name="btnManageEmployees">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Manage Employees"/>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnManageEmployeesActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JButton" name="btnManageUserAccounts">
-      <Properties>
-        <Property name="text" type="java.lang.String" value="Manage User Accounts"/>
-      </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnManageUserAccountsActionPerformed"/>
-      </Events>
-    </Component>
+<Component class="javax.swing.JLabel" name="lblHeading">
+<Properties>
+<Property name="text" type="java.lang.String" value="Enterprise Admin"/>
+</Properties>
+</Component>
+<Component class="javax.swing.JLabel" name="lblTitle">
+</Component>
+<Component class="javax.swing.JButton" name="btnManageOrganizations">
+<Properties>
+<Property name="text" type="java.lang.String" value="Manage Organizations"/>
+</Properties>
+<Events>
+<EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnManageOrganizationsActionPerformed"/>
+</Events>
+</Component>
+<Component class="javax.swing.JButton" name="btnManageEmployees">
+<Properties>
+<Property name="text" type="java.lang.String" value="Manage Employees"/>
+</Properties>
+<Events>
+<EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnManageEmployeesActionPerformed"/>
+</Events>
+</Component>
+<Component class="javax.swing.JButton" name="btnManageUserAccounts">
+<Properties>
+<Property name="text" type="java.lang.String" value="Manage User Accounts"/>
+</Properties>
+<Events>
+<EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnManageUserAccountsActionPerformed"/>
+</Events>
+</Component>
+<Component class="javax.swing.JButton" name="btnEnterpriseReport">
+<Properties>
+<Property name="text" type="java.lang.String" value="Enterprise Report"/>
+</Properties>
+<Events>
+<EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEnterpriseReportActionPerformed"/>
+</Events>
+</Component>
   </SubComponents>
 </Form>
