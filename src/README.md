@@ -1,13 +1,13 @@
-# Organ Donation Network - Core Model
+Organ Donation Network - Core Model
 
 Core model for the INFO 5100 final project. Requires JDK 11 or newer.
 
-## Add to NetBeans
+Add to NetBeans
 1. New Project > Java with Ant > Java Application (uncheck "Create Main Class").
 2. Copy `src/` into the project's `src/` folder and `test/` into its `test/` folder.
 3. Right-click `test/Business/CoreModelSmokeTest.java` > Run File. Expect "24 passed, 0 failed".
 
-## Packages
+Packages
 | Package | What lives there | Owner |
 |---|---|---|
 | Business | EcoSystem (singleton + username index), ConfigureASystem | Member 1 / Member 3 |
@@ -21,9 +21,9 @@ Core model for the INFO 5100 final project. Requires JDK 11 or newer.
 | Business.Util | IdGenerator, Validator, PasswordUtil | Member 1 |
 | UserInterface | PlaceholderWorkAreaJPanel (temporary) | everyone |
 
-## Demo logins (password for all: Organ#2026)
+Demo logins (password for all: Organ#2026)
 sysadmin, donoradmin, recipadmin, logadmin, dcoord, psurgeon, labtech, tsurgeon, rcoord, tnurse, courier, customs
 
-## Rules for changing shared classes
+Rules for changing shared classes
 EcoSystem, Organization, Enterprise, Role, WorkRequest and RequestStatus are shared.
 Tell the team before changing them.

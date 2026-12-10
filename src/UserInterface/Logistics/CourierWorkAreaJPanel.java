@@ -137,7 +137,7 @@ public class CourierWorkAreaJPanel extends JPanel {
                 tr.getOrgan().getType(),
                 tr.getPickupLocation(),
                 tr.getDropoffLocation(),
-                String.format("%.1f h", tr.hoursRemaining()),
+                tr.getStatus().isOpen() ? Math.round(tr.hoursRemaining() * 10) / 10.0 : null,
                 pickedUp,
                 customsStatus,
                 tr.getStatus()
@@ -148,6 +148,7 @@ public class CourierWorkAreaJPanel extends JPanel {
     private String findCustomsStatus(TransportRequest tr) {
         CustomsClearanceRequest linked = findLinkedCustomsRequest(tr);
         if (linked == null) return "Not Requested";
+                if (linked.getStatus() == RequestStatus.REJECTED) return "REJECTED - request again";
         if (linked.getStatus() == RequestStatus.COMPLETED && linked.getPermitNumber() != null) {
             return "CLEARED (" + linked.getPermitNumber() + ")";
         }
@@ -212,7 +213,8 @@ public class CourierWorkAreaJPanel extends JPanel {
             JOptionPane.showMessageDialog(this, "Mark the organ as picked up before requesting customs clearance.", "Pickup Required", JOptionPane.WARNING_MESSAGE);
             return;
         }
-        if (findLinkedCustomsRequest(tr) != null) {
+                CustomsClearanceRequest existing = findLinkedCustomsRequest(tr);
+        if (existing != null && existing.getStatus() != RequestStatus.REJECTED) {
             JOptionPane.showMessageDialog(this, "A customs clearance request already exists for this shipment.", "Duplicate Request", JOptionPane.WARNING_MESSAGE);
             return;
         }

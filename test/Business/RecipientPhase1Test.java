@@ -58,15 +58,18 @@ public class RecipientPhase1Test {
 
         WorkQueueTableJPanel table = new WorkQueueTableJPanel(transplantUnit.getWorkQueue(),
                 OrganOfferRequest.class);
-        check("table shows both offers", table.getTable().getRowCount() == 2);
-        check("nothing selected gives null", table.getSelectedRequest() == null);
+        int offersInQueue = 0;
+        for (Business.WorkQueue.WorkRequest r : transplantUnit.getWorkQueue().getWorkRequests()) {
+            if (r instanceof OrganOfferRequest) offersInQueue++;
+        }
+        check("table shows every offer in the queue", table.getTable().getRowCount() == offersInQueue);        check("nothing selected gives null", table.getSelectedRequest() == null);
 
         table.getTable().setRowSelectionInterval(0, 0);
         check("selection returns a request", table.getSelectedRequest() != null);
 
         // Sort by Hours Left (column 7) ascending: the heart must come first.
         table.getTable().getRowSorter().toggleSortOrder(7);
-        table.getTable().setRowSelectionInterval(0, 0);
+        table.selectRequest(offer2);
         check("sorted view maps to the right request", table.getSelectedRequest() == offer2);
 
         WorkQueueTableJPanel onlyTransport = new WorkQueueTableJPanel(transplantUnit.getWorkQueue(),

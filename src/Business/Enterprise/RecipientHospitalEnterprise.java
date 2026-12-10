@@ -41,10 +41,18 @@ public class RecipientHospitalEnterprise extends Enterprise {
     public ArrayList<Recipient> findCompatibleRecipients(Organ organ) {
         ArrayList<Recipient> matches = new ArrayList<>();
         for (Recipient r : waitlist) {
-            if (r.isCompatibleWith(organ)) matches.add(r);
+            if (r.isCompatibleWith(organ) && !isAwaitingTransplant(r)) matches.add(r);
         }
         matches.sort(Comparator.comparingInt(Recipient::getUrgency).reversed());
         return matches;
+    }
+
+    /** True when this patient already has an accepted organ on its way. */
+    public boolean isAwaitingTransplant(Recipient patient) {
+        for (OrganOfferRequest offer : getAcceptedOffers()) {
+            if (offer.getMatchedRecipient() == patient && !patient.isTransplanted()) return true;
+        }
+        return false;
     }
 
     public ArrayList<Recipient> getWaitlist() { return waitlist; }
