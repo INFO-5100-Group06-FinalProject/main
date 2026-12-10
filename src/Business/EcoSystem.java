@@ -76,4 +76,8 @@ public class EcoSystem extends Organization {
     }
 
     public int getAccountCount() { return accountIndex.size(); }
+
+    public UserAccount authentication(String username, String password) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }

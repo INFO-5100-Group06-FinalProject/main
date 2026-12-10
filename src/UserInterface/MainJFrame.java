@@ -2,6 +2,11 @@ package UserInterface;
 
 import Business.EcoSystem;
 import Business.ConfigureASystem;
+import Business.UserAccount.UserAccount;
+import Business.Util.Validator;
+import java.awt.CardLayout;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 public class MainJFrame extends javax.swing.JFrame {
     private EcoSystem system;
@@ -40,6 +45,11 @@ public class MainJFrame extends javax.swing.JFrame {
         txtPassword.setText("jPasswordField1");
 
         btnLogin.setText("Login");
+        btnLogin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLoginActionPerformed(evt);
+            }
+        });
 
         btnLogout.setText("Logout");
 
@@ -112,6 +122,39 @@ public class MainJFrame extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
+     String username = txtUsername.getText().trim();
+     String password = new String(txtPassword.getPassword());
+     
+    if (Validator.isBlank(username) || password.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Please enter a username and password.");
+        return;
+    }
+    
+    UserAccount account = system.authentication(username, password);
+    if (account == null) {
+        JOptionPane.showMessageDialog(this, "Wrong username or password.",
+              "LOgin failed", JOptionPane.ERROR_MESSAGE);
+        txtPassword.setText("");
+        return;
+    }
+    
+    JPanel workArea = account.getRole().createWorkArea(userProcessContainer, account,
+            account.getOrganization(), account.getEnterprise(), system);
+    
+    userProcessContainer.removeAll();
+    userProcessContainer.add("workArea", workArea);
+    CardLayout layout = (CardLayout) userProcessContainer.getLayout();
+    layout.next(userProcessContainer);
+    
+    txtUsername.setEnabled(false);
+    txtPassword.setEnabled(false);
+    btnLogin.setEnabled(false);
+    btnLogout.setEnabled(true);
+    lblWelcome.setText("<html>Signed in as<br>"
+            +account.getUsername() + "<br>(" + account.getRole().getName() + ")</html>");
+    }//GEN-LAST:event_btnLoginActionPerformed
 
    
     public static void main(String args[]) {
