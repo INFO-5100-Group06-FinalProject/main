@@ -190,6 +190,11 @@ public class CustomsOfficerWorkAreaJPanel extends JPanel {
     private void handleApprove() {
         CustomsClearanceRequest req = getSelectedRequest();
         if (req == null) return;
+                if (req.getReceiver() != account) {
+            JOptionPane.showMessageDialog(this, "Assign this request to yourself before approving it.",
+                    "Not Your Request", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         String permit = permitField.getText().trim();
         if (permit.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please enter a valid Customs Permit Number before approving.", "Validation Error", JOptionPane.WARNING_MESSAGE);
