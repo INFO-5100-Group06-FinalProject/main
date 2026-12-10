@@ -36,13 +36,11 @@ public class MainJFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jSplitPane1.setDividerLocation(200);
+
         lblUsername.setText("Username");
 
-        txtUsername.setText("jTextField1");
-
         lblPassword.setText("Password");
-
-        txtPassword.setText("jPasswordField1");
 
         btnLogin.setText("Login");
         btnLogin.addActionListener(new java.awt.event.ActionListener() {
@@ -52,6 +50,11 @@ public class MainJFrame extends javax.swing.JFrame {
         });
 
         btnLogout.setText("Logout");
+        btnLogout.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLogoutActionPerformed(evt);
+            }
+        });
 
         lblWelcome.setText("Welcome");
 
@@ -62,7 +65,7 @@ public class MainJFrame extends javax.swing.JFrame {
             .addGroup(controlPanelLayout.createSequentialGroup()
                 .addGroup(controlPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(controlPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(controlPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(controlPanelLayout.createSequentialGroup()
                                 .addContainerGap()
@@ -74,7 +77,7 @@ public class MainJFrame extends javax.swing.JFrame {
                                 .addComponent(lblUsername))
                             .addGroup(controlPanelLayout.createSequentialGroup()
                                 .addContainerGap()
-                                .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 81, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(controlPanelLayout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(controlPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -111,9 +114,7 @@ public class MainJFrame extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jSplitPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 330, Short.MAX_VALUE))
+            .addComponent(jSplitPane1)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -132,10 +133,10 @@ public class MainJFrame extends javax.swing.JFrame {
         return;
     }
     
-    UserAccount account = system.authentication(username, password);
+    UserAccount account = system.authenticate(username, password);
     if (account == null) {
         JOptionPane.showMessageDialog(this, "Wrong username or password.",
-              "LOgin failed", JOptionPane.ERROR_MESSAGE);
+              "Login failed", JOptionPane.ERROR_MESSAGE);
         txtPassword.setText("");
         return;
     }
@@ -155,6 +156,20 @@ public class MainJFrame extends javax.swing.JFrame {
     lblWelcome.setText("<html>Signed in as<br>"
             +account.getUsername() + "<br>(" + account.getRole().getName() + ")</html>");
     }//GEN-LAST:event_btnLoginActionPerformed
+
+    private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
+        userProcessContainer.removeAll();
+        userProcessContainer.revalidate();
+        userProcessContainer.repaint();
+        
+        txtUsername.setText("");
+        txtPassword.setText("");
+        txtUsername.setEnabled(true);
+        txtPassword.setEnabled(true);
+        btnLogin.setEnabled(true);
+        btnLogout.setEnabled(false);
+        lblWelcome.setText("");
+    }//GEN-LAST:event_btnLogoutActionPerformed
 
    
     public static void main(String args[]) {
