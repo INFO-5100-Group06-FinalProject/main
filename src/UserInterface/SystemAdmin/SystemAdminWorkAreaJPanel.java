@@ -5,6 +5,10 @@ import UserInterface.Reporting.NetworkReportJPanel;
 import java.awt.CardLayout;
 import javax.swing.JPanel;
 import UserInterface.Common.OrganJourneyJPanel;
+import Business.UserAccount.UserAccount;
+import UserInterface.Common.ManageProfileJPanel;
+import java.awt.CardLayout;
+
 
 // System Admin menu: the first screen sysadmin sees after login
 public class SystemAdminWorkAreaJPanel extends javax.swing.JPanel {
@@ -13,8 +17,10 @@ public class SystemAdminWorkAreaJPanel extends javax.swing.JPanel {
     private JPanel userProcessContainer;
     // the whole system (networks, hospitals, logins) so we can change it
     private EcoSystem system;
+    private UserAccount account;
 
-    public SystemAdminWorkAreaJPanel(JPanel userProcessContainer, EcoSystem system) {
+    public SystemAdminWorkAreaJPanel(JPanel userProcessContainer, UserAccount account, EcoSystem system) {
+        this.account = account;
         initComponents();
         this.userProcessContainer = userProcessContainer;
         this.system = system;
@@ -32,6 +38,7 @@ public class SystemAdminWorkAreaJPanel extends javax.swing.JPanel {
         btnManageAdmins = new javax.swing.JButton();
         btnNetworkReport = new javax.swing.JButton();
         btnOrganJourney = new javax.swing.JButton();
+        btnMyProfile = new javax.swing.JButton();
 
         lblTitle.setText("System Admin");
 
@@ -70,6 +77,13 @@ public class SystemAdminWorkAreaJPanel extends javax.swing.JPanel {
             }
         });
 
+        btnMyProfile.setText("My Profile");
+        btnMyProfile.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnMyProfileActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -81,11 +95,9 @@ public class SystemAdminWorkAreaJPanel extends javax.swing.JPanel {
                     .addComponent(btnManageNetworks, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnManageEnterprises, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnManageAdmins, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnNetworkReport, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnOrganJourney, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnNetworkReport, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnOrganJourney, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnMyProfile, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -103,7 +115,9 @@ public class SystemAdminWorkAreaJPanel extends javax.swing.JPanel {
                 .addComponent(btnNetworkReport)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnOrganJourney)
-                .addContainerGap(9, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnMyProfile)
+                .addContainerGap(8, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -146,10 +160,18 @@ public class SystemAdminWorkAreaJPanel extends javax.swing.JPanel {
         ((CardLayout) userProcessContainer.getLayout()).next(userProcessContainer);
     }//GEN-LAST:event_btnOrganJourneyActionPerformed
 
+    private void btnMyProfileActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMyProfileActionPerformed
+        // TODO add your handling code here:
+        ManageProfileJPanel page = new ManageProfileJPanel(userProcessContainer, account);
+        userProcessContainer.add("ManageProfile", page);
+        ((CardLayout) userProcessContainer.getLayout()).next(userProcessContainer);
+    }//GEN-LAST:event_btnMyProfileActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnManageAdmins;
     private javax.swing.JButton btnManageEnterprises;
     private javax.swing.JButton btnManageNetworks;
+    private javax.swing.JButton btnMyProfile;
     private javax.swing.JButton btnNetworkReport;
     private javax.swing.JButton btnOrganJourney;
     private javax.swing.JLabel lblTitle;
