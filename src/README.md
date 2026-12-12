@@ -2,11 +2,6 @@ Organ Donation Network - Core Model
 
 Core model for the INFO 5100 final project. Requires JDK 11 or newer.
 
-Add to NetBeans
-1. New Project > Java with Ant > Java Application (uncheck "Create Main Class").
-2. Copy `src/` into the project's `src/` folder and `test/` into its `test/` folder.
-3. Right-click `test/Business/CoreModelSmokeTest.java` > Run File. Expect "24 passed, 0 failed".
-
 Packages
 | Package | What lives there | Owner |
 |---|---|---|
@@ -20,6 +15,9 @@ Packages
 | Business.Medical | BloodType, OrganType, Organ, Donor, Recipient | shared |
 | Business.Util | IdGenerator, Validator, PasswordUtil | Member 1 |
 | UserInterface | PlaceholderWorkAreaJPanel (temporary) | everyone |
+
+
+Run UserInterface.MainJFrame
 
 Demo logins (password for all: Organ#2026)
 sysadmin, donoradmin, recipadmin, logadmin, dcoord, psurgeon, labtech, tsurgeon, rcoord, tnurse, courier, customs

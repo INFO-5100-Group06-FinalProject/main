@@ -187,8 +187,6 @@ public class WaitlistJPanel extends javax.swing.JPanel {
         tblWaitlist = new javax.swing.JTable();
         lblCount = new javax.swing.JLabel();
 
-        setBackground(new java.awt.Color(0, 153, 153));
-
         lblWaitlistT.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         lblWaitlistT.setText("Patients Waiting for a Transplant");
 
