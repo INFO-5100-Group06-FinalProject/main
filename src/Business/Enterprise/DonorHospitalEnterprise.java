@@ -4,6 +4,9 @@ import Business.Medical.BloodType;
 import Business.Medical.Donor;
 import Business.Organization.Organization;
 import Business.Organization.OrganizationType;
+import Business.WorkQueue.RequestStatus;
+import Business.WorkQueue.TissueTypingRequest;
+import Business.WorkQueue.WorkRequest;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,4 +31,25 @@ public class DonorHospitalEnterprise extends Enterprise {
     }
 
     public ArrayList<Donor> getDonors() { return donors; }
+
+    /** Finds this donor's newest tissue typing request in the Donor Lab's queue, or null if none. */
+    public TissueTypingRequest findTypingRequest(Donor donor) {
+        Organization lab = findOrganization(OrganizationType.DONOR_LAB);
+        if (lab == null) return null;
+        TissueTypingRequest latest = null;
+        for (WorkRequest request : lab.getWorkQueue().getWorkRequests()) {
+            // only typing requests for this exact donor, keep going so we end up with the newest
+            if (request instanceof TissueTypingRequest
+                    && ((TissueTypingRequest) request).getDonor() == donor) {
+                latest = (TissueTypingRequest) request;
+            }
+        }
+        return latest;
+    }
+
+    /** True once the lab has finished typing this donor. */
+    public boolean hasCompletedTyping(Donor donor) {
+        TissueTypingRequest request = findTypingRequest(donor);
+        return request != null && request.getStatus() == RequestStatus.COMPLETED;
+    }
 }

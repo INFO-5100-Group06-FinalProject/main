@@ -9,6 +9,7 @@ import Business.Enterprise.RecipientHospitalEnterprise;
 import Business.Medical.BloodType;
 import Business.Medical.Donor;
 import Business.Medical.Organ;
+import Business.Medical.Recipient;
 import Business.Medical.OrganType;
 import Business.Network.Network;
 import Business.Organization.Organization;
@@ -17,6 +18,7 @@ import Business.Role.*;
 import Business.UserAccount.UserAccount;
 import Business.WorkQueue.CustomsClearanceRequest;
 import Business.WorkQueue.DeliveryConfirmationRequest;
+import Business.WorkQueue.OrganOfferRequest;
 import Business.WorkQueue.TransportRequest;
 import com.github.javafaker.Faker;
 import java.time.LocalDateTime;
@@ -120,7 +122,7 @@ public class ConfigureASystem {
                     faker.number().numberBetween(25, 65),
                     bt,
                     ot,
-                    faker.number().numberBetween(1, 5)
+                    faker.number().numberBetween(1, 6)
             );
         }
 
@@ -130,7 +132,7 @@ public class ConfigureASystem {
                 : new Donor(faker.name().fullName(), 38, BloodType.O_NEG);
 
         // 1. SENT TransportRequest (ready for courier assignment)
-        Organ organ1 = new Organ(OrganType.KIDNEY, sampleDonor, LocalDateTime.now().minusHours(1));
+        Organ organ1 = acceptedOrgan(OrganType.KIDNEY, sampleDonor, 1, recipientEnt, fallbackSender, recipientSender);
         TransportRequest trSent = new TransportRequest(
                 recipientSender, organ1,
                 "Toronto General Hospital, ON",
@@ -140,7 +142,7 @@ public class ConfigureASystem {
         trSent.submitTo(transportOrg);
 
         // 2. ASSIGNED + Picked Up TransportRequest with a SENT CustomsClearanceRequest
-        Organ organ2 = new Organ(OrganType.LIVER, sampleDonor, LocalDateTime.now().minusHours(2));
+                Organ organ2 = acceptedOrgan(OrganType.LIVER, sampleDonor, 2, recipientEnt, fallbackSender, recipientSender);
         TransportRequest trCustomsPending = new TransportRequest(
                 recipientSender, organ2,
                 "Sunnybrook Health Sciences, ON",
@@ -158,9 +160,9 @@ public class ConfigureASystem {
         ccrSent.submitTo(customsOrg);
 
         // 3. COMPLETED end-to-end shipment (Customs Cleared + Delivery Confirmed)
-        Organ organ3 = new Organ(OrganType.HEART, sampleDonor, LocalDateTime.now().minusHours(1));
-        TransportRequest trDone = new TransportRequest(
-                fallbackSender, organ3,
+        Organ organ3 = acceptedOrgan(OrganType.HEART, sampleDonor, 1, recipientEnt, fallbackSender, recipientSender);
+                TransportRequest trDone = new TransportRequest(
+                recipientSender, organ3,
                 "Toronto Donor Hub, ON",
                 "Boston Transplant Hospital, MA",
                 "Expedited cross-border air/ground courier"
@@ -186,7 +188,7 @@ public class ConfigureASystem {
         trDone.complete("Delivered to Boston Transplant Hospital");
 
         // 4. REJECTED CustomsClearanceRequest example
-        Organ organ4 = new Organ(OrganType.LUNG, sampleDonor, LocalDateTime.now().minusHours(2));
+                Organ organ4 = acceptedOrgan(OrganType.LUNG, sampleDonor, 2, recipientEnt, fallbackSender, recipientSender);
         TransportRequest trRejected = new TransportRequest(
                 recipientSender, organ4,
                 "Hamilton Medical Center, ON",
@@ -207,6 +209,31 @@ public class ConfigureASystem {
         ccrRejected.reject("Incomplete cross-border medical manifest");
     }
 
+        /**
+     * Records an organ as recovered hoursAgo and runs it through the real offer
+     * workflow: the donor coordinator offers it, the recipient coordinator accepts
+     * it for the most urgent compatible patient (or rejects it if there is none).
+     */
+    private static Organ acceptedOrgan(OrganType type, Donor donor, int hoursAgo,
+            RecipientHospitalEnterprise recipientEnt, UserAccount donorCoord, UserAccount recipientCoord) {
+        Organ organ = new Organ(type, donor, LocalDateTime.now().minusHours(hoursAgo));
+        OrganOfferRequest offer = new OrganOfferRequest(donorCoord, organ, type + " available");
+        offer.submitTo(recipientEnt.findOrganization(OrganizationType.TRANSPLANT_UNIT));
+        offer.assignTo(recipientCoord);
+        offer.startProcessing();
+        List<Recipient> matches = recipientEnt.findCompatibleRecipients(organ);
+        if (matches.isEmpty()) {
+            offer.reject("No compatible patient on the waitlist");
+        } else {
+            offer.acceptFor(matches.get(0));
+        }
+        return organ;
+    }
+
+    /** First + last name only: fullName() can add "Mr." or "Jr.", which the name validator rejects. */
+    private static String fakeName(Faker faker) {
+        return faker.name().firstName() + " " + faker.name().lastName();
+    }
     private static String uniqueUsername(EcoSystem system, String base) {
         String candidate = base.toLowerCase(Locale.ROOT);
         int suffix = 1;

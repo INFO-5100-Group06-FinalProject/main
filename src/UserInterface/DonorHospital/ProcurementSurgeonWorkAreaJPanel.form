@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+<DimensionLayout dim="0">
+<Group type="103" groupAlignment="0" attributes="0">
+<Group type="102" alignment="0" attributes="0">
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Group type="102" alignment="0" attributes="0">
+<Component id="lblTitle" min="-2" max="-2" attributes="0"/>
+</Group>
+<Group type="102" alignment="0" attributes="0">
+<Component id="jScrollPane1" min="-2" pref="600" max="-2" attributes="0"/>
+</Group>
+<Group type="102" alignment="0" attributes="0">
+<Component id="lblOrgan" min="-2" max="-2" attributes="0"/>
+<EmptySpace max="-2" attributes="0"/>
+<Component id="cmbOrganType" min="-2" pref="140" max="-2" attributes="0"/>
+<EmptySpace max="-2" attributes="0"/>
+<Component id="btnRecover" min="-2" pref="140" max="-2" attributes="0"/>
+<EmptySpace max="-2" attributes="0"/>
+<Component id="btnRefresh" min="-2" pref="90" max="-2" attributes="0"/>
+</Group>
+<Group type="102" alignment="0" attributes="0">
+<Component id="lblOrgans" min="-2" max="-2" attributes="0"/>
+</Group>
+<Group type="102" alignment="0" attributes="0">
+<Component id="jScrollPane2" min="-2" pref="720" max="-2" attributes="0"/>
+</Group>
+</Group>
+<EmptySpace max="32767" attributes="0"/>
+</Group>
+</Group>
+</DimensionLayout>
+<DimensionLayout dim="1">
+<Group type="103" groupAlignment="0" attributes="0">
+<Group type="102" alignment="0" attributes="0">
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Component id="lblTitle" alignment="0" min="-2" max="-2" attributes="0"/>
+</Group>
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Component id="jScrollPane1" min="-2" pref="140" max="-2" attributes="0"/>
+</Group>
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Component id="lblOrgan" alignment="0" min="-2" max="-2" attributes="0"/>
+<Component id="cmbOrganType" alignment="0" min="-2" max="-2" attributes="0"/>
+<Component id="btnRecover" alignment="0" min="-2" max="-2" attributes="0"/>
+<Component id="btnRefresh" alignment="0" min="-2" max="-2" attributes="0"/>
+</Group>
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Component id="lblOrgans" alignment="0" min="-2" max="-2" attributes="0"/>
+</Group>
+<EmptySpace max="-2" attributes="0"/>
+<Group type="103" groupAlignment="0" attributes="0">
+<Component id="jScrollPane2" min="-2" pref="160" max="-2" attributes="0"/>
+</Group>
+<EmptySpace max="32767" attributes="0"/>
+</Group>
+</Group>
+</DimensionLayout>
+  </Layout>
+  <SubComponents>
+<Component class="javax.swing.JLabel" name="lblTitle">
+<Properties>
+<Property name="text" type="java.lang.String" value="Organ Recovery"/>
+</Properties>
+</Component>
+<Container class="javax.swing.JScrollPane" name="jScrollPane1">
+<AuxValues>
+<AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+</AuxValues>
+
+<Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+<SubComponents>
+<Component class="javax.swing.JTable" name="tblDonors">
+</Component>
+</SubComponents>
+</Container>
+<Component class="javax.swing.JLabel" name="lblOrgan">
+<Properties>
+<Property name="text" type="java.lang.String" value="Organ"/>
+</Properties>
+</Component>
+<Component class="javax.swing.JComboBox" name="cmbOrganType">
+<AuxValues>
+<AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;"/>
+</AuxValues>
+</Component>
+<Component class="javax.swing.JButton" name="btnRecover">
+<Properties>
+<Property name="text" type="java.lang.String" value="Recover Organ"/>
+</Properties>
+<Events>
+<EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRecoverActionPerformed"/>
+</Events>
+</Component>
+<Component class="javax.swing.JButton" name="btnRefresh">
+<Properties>
+<Property name="text" type="java.lang.String" value="Refresh"/>
+</Properties>
+<Events>
+<EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRefreshActionPerformed"/>
+</Events>
+</Component>
+<Component class="javax.swing.JLabel" name="lblOrgans">
+<Properties>
+<Property name="text" type="java.lang.String" value="Recovered Organs"/>
+</Properties>
+</Component>
+<Container class="javax.swing.JScrollPane" name="jScrollPane2">
+<AuxValues>
+<AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+</AuxValues>
+
+<Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+<SubComponents>
+<Component class="javax.swing.JTable" name="tblOrgans">
+</Component>
+</SubComponents>
+</Container>
+  </SubComponents>
+</Form>

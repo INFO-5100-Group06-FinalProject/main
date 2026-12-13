@@ -4,7 +4,8 @@ import Business.EcoSystem;
 import Business.Enterprise.Enterprise;
 import Business.Organization.Organization;
 import Business.UserAccount.UserAccount;
-import UserInterface.PlaceholderWorkAreaJPanel;
+import UserInterface.DonorHospital.ProcurementSurgeonWorkAreaJPanel;
+import Business.Enterprise.DonorHospitalEnterprise;
 import javax.swing.JPanel;
 
 public class ProcurementSurgeonRole extends Role {
@@ -15,7 +16,7 @@ public class ProcurementSurgeonRole extends Role {
     @Override
     public JPanel createWorkArea(JPanel container, UserAccount account,
             Organization organization, Enterprise enterprise, EcoSystem system) {
-        // TODO (Member 1): replace with this role's real work area panel.
-        return new PlaceholderWorkAreaJPanel(container, account);
+        return new ProcurementSurgeonWorkAreaJPanel(container, account,
+                (DonorHospitalEnterprise) enterprise);
     }
 }
