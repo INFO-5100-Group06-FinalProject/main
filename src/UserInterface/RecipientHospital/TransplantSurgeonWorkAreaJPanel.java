@@ -49,10 +49,7 @@ public class TransplantSurgeonWorkAreaJPanel extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
 
-        setBackground(new java.awt.Color(0, 102, 153));
-
         jLabel3.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Boston Hospital");
 
         btnSurgeries.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
@@ -80,11 +77,9 @@ public class TransplantSurgeonWorkAreaJPanel extends javax.swing.JPanel {
         });
 
         jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Surgeon Portal");
 
         jLabel2.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Transplant Surgeon");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

@@ -31,6 +31,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
+import UserInterface.Common.ManageProfileJPanel;
 
 public class CustomsOfficerWorkAreaJPanel extends JPanel {
 
@@ -74,9 +75,9 @@ public class CustomsOfficerWorkAreaJPanel extends JPanel {
         refreshBtn.addActionListener(e -> populateTable());
         rightHeader.add(refreshBtn);
 
-        JButton logoutBtn = new JButton("Logout");
-        logoutBtn.addActionListener(e -> logout());
-        rightHeader.add(logoutBtn);
+        JButton profileBtn = new JButton("My Profile");
+        profileBtn.addActionListener(e -> openProfile());
+        rightHeader.add(profileBtn);
 
         topPanel.add(rightHeader, BorderLayout.EAST);
         add(topPanel, BorderLayout.NORTH);
@@ -231,11 +232,10 @@ public class CustomsOfficerWorkAreaJPanel extends JPanel {
         }
     }
 
-    private void logout() {
-        if (container != null && container.getLayout() instanceof CardLayout cl) {
-            container.remove(this);
-            cl.previous(container);
-        }
+    private void openProfile() {
+        ManageProfileJPanel page = new ManageProfileJPanel(container, account);
+        container.add("ManageProfile", page);
+        ((CardLayout) container.getLayout()).next(container);
     }
     
 }

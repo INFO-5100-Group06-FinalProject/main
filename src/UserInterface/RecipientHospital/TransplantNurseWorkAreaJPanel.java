@@ -48,10 +48,8 @@ public class TransplantNurseWorkAreaJPanel extends javax.swing.JPanel {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
 
-        setBackground(new java.awt.Color(0, 153, 153));
-
         btnPrepRequest.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        btnPrepRequest.setText("Prep Request");
+        btnPrepRequest.setText("Prep Requests");
         btnPrepRequest.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnPrepRequestActionPerformed(evt);
@@ -67,15 +65,12 @@ public class TransplantNurseWorkAreaJPanel extends javax.swing.JPanel {
         });
 
         lblPatientCare.setFont(new java.awt.Font("Helvetica Neue", 1, 36)); // NOI18N
-        lblPatientCare.setForeground(new java.awt.Color(255, 255, 255));
         lblPatientCare.setText("Patient Care Portal");
 
         jLabel2.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Transplant Nurse");
 
         jLabel3.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Boston Hospital");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);

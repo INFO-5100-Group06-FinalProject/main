@@ -14,233 +14,237 @@
   </AuxValues>
 
   <Layout>
-<DimensionLayout dim="0">
-<Group type="103" groupAlignment="0" attributes="0">
-<Group type="102" alignment="0" attributes="0">
-<EmptySpace max="-2" attributes="0"/>
-<Group type="103" groupAlignment="0" attributes="0">
-<Group type="102" alignment="0" attributes="0">
-<Component id="lblTitle" min="-2" max="-2" attributes="0"/>
-</Group>
-<Group type="102" alignment="0" attributes="0">
-<Component id="lblDonorName" min="-2" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="txtDonorName" min="-2" pref="180" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="lblAge" min="-2" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="txtDonorAge" min="-2" pref="50" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="lblBloodType" min="-2" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="cmbBloodType" min="-2" pref="90" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="btnRegisterDonor" min="-2" pref="140" max="-2" attributes="0"/>
-</Group>
-<Group type="102" alignment="0" attributes="0">
-<Component id="jScrollPane1" min="-2" pref="720" max="-2" attributes="0"/>
-</Group>
-<Group type="102" alignment="0" attributes="0">
-<Component id="btnRequestTyping" min="-2" pref="200" max="-2" attributes="0"/>
-</Group>
-<Group type="102" alignment="0" attributes="0">
-<Component id="lblOrgan" min="-2" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="cmbOrgan" min="-2" pref="260" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="lblHospital" min="-2" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="cmbRecipientHospital" min="-2" pref="200" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="btnSendOffer" min="-2" pref="150" max="-2" attributes="0"/>
-</Group>
-<Group type="102" alignment="0" attributes="0">
-<Component id="lblMyRequests" min="-2" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="lblStatus" min="-2" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="cmbStatusFilter" min="-2" pref="130" max="-2" attributes="0"/>
-<EmptySpace max="-2" attributes="0"/>
-<Component id="btnRefresh" min="-2" pref="90" max="-2" attributes="0"/>
-</Group>
-<Group type="102" alignment="0" attributes="0">
-<Component id="jScrollPane2" min="-2" pref="720" max="-2" attributes="0"/>
-</Group>
-</Group>
-<EmptySpace max="32767" attributes="0"/>
-</Group>
-</Group>
-</DimensionLayout>
-<DimensionLayout dim="1">
-<Group type="103" groupAlignment="0" attributes="0">
-<Group type="102" alignment="0" attributes="0">
-<EmptySpace max="-2" attributes="0"/>
-<Group type="103" groupAlignment="0" attributes="0">
-<Component id="lblTitle" alignment="0" min="-2" max="-2" attributes="0"/>
-</Group>
-<EmptySpace max="-2" attributes="0"/>
-<Group type="103" groupAlignment="0" attributes="0">
-<Component id="lblDonorName" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="txtDonorName" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="lblAge" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="txtDonorAge" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="lblBloodType" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="cmbBloodType" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="btnRegisterDonor" alignment="0" min="-2" max="-2" attributes="0"/>
-</Group>
-<EmptySpace max="-2" attributes="0"/>
-<Group type="103" groupAlignment="0" attributes="0">
-<Component id="jScrollPane1" min="-2" pref="130" max="-2" attributes="0"/>
-</Group>
-<EmptySpace max="-2" attributes="0"/>
-<Group type="103" groupAlignment="0" attributes="0">
-<Component id="btnRequestTyping" alignment="0" min="-2" max="-2" attributes="0"/>
-</Group>
-<EmptySpace max="-2" attributes="0"/>
-<Group type="103" groupAlignment="0" attributes="0">
-<Component id="lblOrgan" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="cmbOrgan" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="lblHospital" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="cmbRecipientHospital" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="btnSendOffer" alignment="0" min="-2" max="-2" attributes="0"/>
-</Group>
-<EmptySpace max="-2" attributes="0"/>
-<Group type="103" groupAlignment="0" attributes="0">
-<Component id="lblMyRequests" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="lblStatus" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="cmbStatusFilter" alignment="0" min="-2" max="-2" attributes="0"/>
-<Component id="btnRefresh" alignment="0" min="-2" max="-2" attributes="0"/>
-</Group>
-<EmptySpace max="-2" attributes="0"/>
-<Group type="103" groupAlignment="0" attributes="0">
-<Component id="jScrollPane2" min="-2" pref="130" max="-2" attributes="0"/>
-</Group>
-<EmptySpace max="32767" attributes="0"/>
-</Group>
-</Group>
-</DimensionLayout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" attributes="0">
+                      <Component id="lblTitle" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace max="32767" attributes="0"/>
+                      <Component id="btnMyProfile" min="-2" pref="140" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="lblDonorName" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="txtDonorName" min="-2" pref="180" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="lblAge" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="txtDonorAge" min="-2" pref="50" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="lblBloodType" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="cmbBloodType" min="-2" pref="90" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="btnRegisterDonor" min="-2" pref="140" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="jScrollPane1" min="-2" pref="720" max="-2" attributes="0"/>
+                          <Component id="btnRequestTyping" min="-2" pref="200" max="-2" attributes="0"/>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="lblOrgan" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="cmbOrgan" min="-2" pref="260" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="lblHospital" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="cmbRecipientHospital" min="-2" pref="200" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="btnSendOffer" min="-2" pref="150" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="lblMyRequests" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="lblStatus" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="cmbStatusFilter" min="-2" pref="130" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="btnRefresh" min="-2" pref="90" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="jScrollPane2" min="-2" pref="720" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                  </Group>
+              </Group>
+              <EmptySpace max="32767" attributes="0"/>
+          </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+          <Group type="102" alignment="0" attributes="0">
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="lblTitle" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnMyProfile" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="lblDonorName" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtDonorName" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="lblAge" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtDonorAge" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="lblBloodType" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="cmbBloodType" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnRegisterDonor" alignment="0" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Component id="jScrollPane1" min="-2" pref="130" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
+              <Component id="btnRequestTyping" min="-2" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="lblOrgan" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="cmbOrgan" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="lblHospital" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="cmbRecipientHospital" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnSendOffer" alignment="0" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="lblMyRequests" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="lblStatus" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="cmbStatusFilter" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnRefresh" alignment="0" min="-2" max="-2" attributes="0"/>
+              </Group>
+              <EmptySpace max="-2" attributes="0"/>
+              <Component id="jScrollPane2" min="-2" pref="130" max="-2" attributes="0"/>
+              <EmptySpace max="32767" attributes="0"/>
+          </Group>
+      </Group>
+    </DimensionLayout>
   </Layout>
   <SubComponents>
-<Component class="javax.swing.JLabel" name="lblTitle">
-<Properties>
-<Property name="text" type="java.lang.String" value="Donor Coordinator"/>
-</Properties>
-</Component>
-<Component class="javax.swing.JLabel" name="lblDonorName">
-<Properties>
-<Property name="text" type="java.lang.String" value="Donor Name"/>
-</Properties>
-</Component>
-<Component class="javax.swing.JTextField" name="txtDonorName">
-</Component>
-<Component class="javax.swing.JLabel" name="lblAge">
-<Properties>
-<Property name="text" type="java.lang.String" value="Age"/>
-</Properties>
-</Component>
-<Component class="javax.swing.JTextField" name="txtDonorAge">
-</Component>
-<Component class="javax.swing.JLabel" name="lblBloodType">
-<Properties>
-<Property name="text" type="java.lang.String" value="Blood Type"/>
-</Properties>
-</Component>
-<Component class="javax.swing.JComboBox" name="cmbBloodType">
-<AuxValues>
-<AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;"/>
-</AuxValues>
-</Component>
-<Component class="javax.swing.JButton" name="btnRegisterDonor">
-<Properties>
-<Property name="text" type="java.lang.String" value="Register Donor"/>
-</Properties>
-<Events>
-<EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRegisterDonorActionPerformed"/>
-</Events>
-</Component>
-<Container class="javax.swing.JScrollPane" name="jScrollPane1">
-<AuxValues>
-<AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
-</AuxValues>
+    <Component class="javax.swing.JLabel" name="lblTitle">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Donor Coordinator"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblDonorName">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Donor Name"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtDonorName">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblAge">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Age"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtDonorAge">
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblBloodType">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Blood Type"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbBloodType">
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnRegisterDonor">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Register Donor"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRegisterDonorActionPerformed"/>
+      </Events>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="jScrollPane1">
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
 
-<Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
-<SubComponents>
-<Component class="javax.swing.JTable" name="tblDonors">
-</Component>
-</SubComponents>
-</Container>
-<Component class="javax.swing.JButton" name="btnRequestTyping">
-<Properties>
-<Property name="text" type="java.lang.String" value="Request Tissue Typing"/>
-</Properties>
-<Events>
-<EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRequestTypingActionPerformed"/>
-</Events>
-</Component>
-<Component class="javax.swing.JLabel" name="lblOrgan">
-<Properties>
-<Property name="text" type="java.lang.String" value="Organ"/>
-</Properties>
-</Component>
-<Component class="javax.swing.JComboBox" name="cmbOrgan">
-<AuxValues>
-<AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;"/>
-</AuxValues>
-</Component>
-<Component class="javax.swing.JLabel" name="lblHospital">
-<Properties>
-<Property name="text" type="java.lang.String" value="Recipient Hospital"/>
-</Properties>
-</Component>
-<Component class="javax.swing.JComboBox" name="cmbRecipientHospital">
-<AuxValues>
-<AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;"/>
-</AuxValues>
-</Component>
-<Component class="javax.swing.JButton" name="btnSendOffer">
-<Properties>
-<Property name="text" type="java.lang.String" value="Send Organ Offer"/>
-</Properties>
-<Events>
-<EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSendOfferActionPerformed"/>
-</Events>
-</Component>
-<Component class="javax.swing.JLabel" name="lblMyRequests">
-<Properties>
-<Property name="text" type="java.lang.String" value="My Requests"/>
-</Properties>
-</Component>
-<Component class="javax.swing.JLabel" name="lblStatus">
-<Properties>
-<Property name="text" type="java.lang.String" value="Status"/>
-</Properties>
-</Component>
-<Component class="javax.swing.JComboBox" name="cmbStatusFilter">
-<Events>
-<EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbStatusFilterActionPerformed"/>
-</Events>
-<AuxValues>
-<AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;"/>
-</AuxValues>
-</Component>
-<Component class="javax.swing.JButton" name="btnRefresh">
-<Properties>
-<Property name="text" type="java.lang.String" value="Refresh"/>
-</Properties>
-<Events>
-<EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRefreshActionPerformed"/>
-</Events>
-</Component>
-<Container class="javax.swing.JScrollPane" name="jScrollPane2">
-<AuxValues>
-<AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
-</AuxValues>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTable" name="tblDonors">
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JButton" name="btnRequestTyping">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Request Tissue Typing"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRequestTypingActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblOrgan">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Organ"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbOrgan">
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblHospital">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Recipient Hospital"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbRecipientHospital">
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnSendOffer">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Send Organ Offer"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSendOfferActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblMyRequests">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="My Requests"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblStatus">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Status"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbStatusFilter">
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbStatusFilterActionPerformed"/>
+      </Events>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Object&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnRefresh">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Refresh"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRefreshActionPerformed"/>
+      </Events>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="jScrollPane2">
+      <AuxValues>
+        <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
+      </AuxValues>
 
-<Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
-<SubComponents>
-<Component class="javax.swing.JTable" name="tblRequests">
-</Component>
-</SubComponents>
-</Container>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+      <SubComponents>
+        <Component class="javax.swing.JTable" name="tblRequests">
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JButton" name="btnMyProfile">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="My Profile"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnMyProfileActionPerformed"/>
+      </Events>
+    </Component>
   </SubComponents>
 </Form>

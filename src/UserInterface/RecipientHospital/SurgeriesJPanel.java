@@ -156,8 +156,6 @@ public class SurgeriesJPanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblAccepted = new javax.swing.JTable();
 
-        setBackground(new java.awt.Color(0, 153, 153));
-
         lblAccepted.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         lblAccepted.setText("Accepted Organs");
 
@@ -172,7 +170,7 @@ public class SurgeriesJPanel extends javax.swing.JPanel {
         });
 
         lblMyPrep.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
-        lblMyPrep.setText("My Surgery Prep Request");
+        lblMyPrep.setText("Request");
 
         lblName.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
         lblName.setText("Surgery Time");

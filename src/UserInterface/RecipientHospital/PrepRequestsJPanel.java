@@ -129,8 +129,6 @@ public class PrepRequestsJPanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         txtDetails = new javax.swing.JTextArea();
 
-        setBackground(new java.awt.Color(0, 153, 153));
-
         btnMarkReady.setText("Mark Patient Ready");
         btnMarkReady.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

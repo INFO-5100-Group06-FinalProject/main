@@ -15,6 +15,5 @@ public class SystemAdminRole extends Role {
     @Override
     public JPanel createWorkArea(JPanel container, UserAccount account,
             Organization organization, Enterprise enterprise, EcoSystem system) {
-        return new SystemAdminWorkAreaJPanel(container, system);
-    }
+        return new SystemAdminWorkAreaJPanel(container, account, system);    }
 }

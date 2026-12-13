@@ -10,6 +10,7 @@ import Business.Organization.Organization;
 import Business.UserAccount.UserAccount;
 import UserInterface.Common.ManageProfileJPanel;
 import UserInterface.Common.OrganOffersJPanel;
+import UserInterface.Common.OrganJourneyJPanel;
 import java.awt.CardLayout;
 import javax.swing.JPanel;
 
@@ -47,20 +48,17 @@ public class RecipientCoordinatorWorkAreaJPanel extends javax.swing.JPanel {
         btnOrganOffers = new javax.swing.JButton();
         btnWaitlist = new javax.swing.JButton();
         btnTransports = new javax.swing.JButton();
+        btnOrganJourney = new javax.swing.JButton();
 
-        setBackground(new java.awt.Color(0, 102, 153));
         setForeground(new java.awt.Color(0, 153, 102));
 
         jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Transplant Unit Portal");
 
         jLabel2.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Hospital Coordinator");
 
         jLabel3.setFont(new java.awt.Font("Helvetica Neue", 0, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Boston Hospital");
 
         btnManageProfile.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
@@ -88,10 +86,18 @@ public class RecipientCoordinatorWorkAreaJPanel extends javax.swing.JPanel {
         });
 
         btnTransports.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        btnTransports.setText("Tranports");
+        btnTransports.setText("Tranport");
         btnTransports.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnTransportsActionPerformed(evt);
+            }
+        });
+
+        btnOrganJourney.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
+        btnOrganJourney.setText("Organ Journey");
+        btnOrganJourney.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnOrganJourneyActionPerformed(evt);
             }
         });
 
@@ -102,6 +108,7 @@ public class RecipientCoordinatorWorkAreaJPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(221, 221, 221)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnOrganJourney, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(68, 68, 68)
@@ -135,7 +142,9 @@ public class RecipientCoordinatorWorkAreaJPanel extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnManageProfile, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnTransports, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(225, Short.MAX_VALUE))
+                .addGap(28, 28, 28)
+                .addComponent(btnOrganJourney, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(147, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -170,9 +179,17 @@ public class RecipientCoordinatorWorkAreaJPanel extends javax.swing.JPanel {
         ((CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
     }//GEN-LAST:event_btnManageProfileActionPerformed
 
+    private void btnOrganJourneyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOrganJourneyActionPerformed
+        // TODO add your handling code here:
+        OrganJourneyJPanel page = new OrganJourneyJPanel(CardSequencePanel, system);
+        CardSequencePanel.add("OrganJourney", page);
+        ((CardLayout) CardSequencePanel.getLayout()).next(CardSequencePanel);
+    }//GEN-LAST:event_btnOrganJourneyActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnManageProfile;
+    private javax.swing.JButton btnOrganJourney;
     private javax.swing.JButton btnOrganOffers;
     private javax.swing.JButton btnTransports;
     private javax.swing.JButton btnWaitlist;

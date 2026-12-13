@@ -118,8 +118,6 @@ public class TransportsJPanel extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         txtDetails = new javax.swing.JTextArea();
 
-        setBackground(new java.awt.Color(0, 153, 153));
-
         lblDetails.setFont(new java.awt.Font("Helvetica Neue", 0, 24)); // NOI18N
         lblDetails.setText("Details");
 

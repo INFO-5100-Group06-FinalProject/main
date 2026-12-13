@@ -15,6 +15,5 @@ public class EnterpriseAdminRole extends Role {
     @Override
     public JPanel createWorkArea(JPanel container, UserAccount account,
             Organization organization, Enterprise enterprise, EcoSystem system) {
-        return new EnterpriseAdminWorkAreaJPanel(container, enterprise);
-    }
+        return new EnterpriseAdminWorkAreaJPanel(container, account, enterprise);    }
 }
